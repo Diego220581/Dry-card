@@ -399,7 +399,7 @@
                     <div id="dash-purchases-list"></div>
                 </div>
 
-                <!-- ALTERAÇÃO 1: Vendas Recentes visível apenas para ADMIN -->
+                <!-- Vendas Recentes (Exclusivo Admin) -->
                 <div id="dash-recent-sales-card" class="hidden bg-[#111217] border border-blue-500/30 rounded-2xl p-4 sm:p-5">
                     <div class="flex items-center justify-between mb-3">
                         <div>
@@ -489,7 +489,7 @@
                 </div>
 
                 <p class="text-xs text-zinc-400 px-1">
-                    Aqui ficam os códigos e detalhes dos produtos que você comprou. Copie o código e envie no <span class="text-blue-400 font-semibold">Telegram</span> para resgatar seu produto.
+                    Seus pedidos ficam como <span class="text-amber-400 font-semibold">Pendente</span> após a compra. Copie o código gerado e chame o vendedor (<span id="inv-tg-inline" class="text-blue-400 font-semibold">@drycard_suporte</span>) para receber seu produto aqui no inventário!
                 </p>
 
                 <div class="flex items-center gap-4 border-b border-zinc-800 px-1">
@@ -524,14 +524,14 @@
             </section>
 
             <!-- =========================================================
-                 ABA: FEEDBACKS (Disponível pros clientes após compra)
+                 ABA: FEEDBACKS (Disponível após compra autorizada)
             ========================================================== -->
             <section id="view-feedbacks" class="hidden space-y-4 fade-in">
                 <div class="bg-[#111217] border border-zinc-800/90 rounded-2xl p-4 sm:p-5">
                     <div class="flex flex-wrap items-center justify-between gap-2">
                         <div>
                             <h2 class="text-lg font-extrabold text-white">Feedbacks de Clientes</h2>
-                            <p class="text-xs text-zinc-400">Avaliações reais deixadas por clientes após a compra.</p>
+                            <p class="text-xs text-zinc-400">Avaliações reais deixadas por clientes após receberem o produto.</p>
                         </div>
                         <span id="feedbacks-total-pill" class="px-3 py-1 rounded-full bg-blue-950/80 border border-blue-500/30 text-blue-300 text-xs font-bold">
                             0 avaliações
@@ -539,17 +539,17 @@
                     </div>
                 </div>
 
-                <!-- Formulário de Feedback Pós-Compra -->
+                <!-- Formulário de Feedback Pós-Recebimento -->
                 <div id="feedback-form-box" class="bg-[#111217] border border-blue-500/35 rounded-2xl p-4 sm:p-5 space-y-3">
-                    <h3 class="text-sm font-bold text-white">Deixar Feedback da sua Compra</h3>
+                    <h3 class="text-sm font-bold text-white">Deixar Feedback do Produto Recebido</h3>
                     <div id="feedback-no-purchase-msg" class="hidden p-3.5 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-zinc-400">
-                        Você precisa concluir uma compra na loja para enviar um feedback. Após comprar, o item aparece aqui para você avaliar.
+                        Você precisa concluir uma compra e ter o produto autorizado/entregue pelo vendedor para enviar um feedback.
                     </div>
 
                     <form id="client-feedback-form" onsubmit="handleSubmitFeedback(event)" class="space-y-3">
                         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                             <div>
-                                <label class="block text-xs text-zinc-400 mb-1">Item Comprado</label>
+                                <label class="block text-xs text-zinc-400 mb-1">Produto Recebido</label>
                                 <select id="feedback-purchase-select" class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-white focus:border-blue-500 focus:outline-none"></select>
                             </div>
                             <div>
@@ -566,7 +566,7 @@
 
                         <div>
                             <label class="block text-xs text-zinc-400 mb-1">Seu Comentário</label>
-                            <textarea id="feedback-comment-input" rows="2" required placeholder="Conte como foi sua experiência com o item comprado..." class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
+                            <textarea id="feedback-comment-input" rows="2" required placeholder="Conte como foi sua experiência após receber o produto..." class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
                         </div>
 
                         <button id="feedback-submit-btn" type="submit" class="px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-900/40 transition">
@@ -589,7 +589,7 @@
                             Acesso Restrito • Administrador
                         </div>
                         <h2 class="text-xl font-extrabold text-white">Painel Admin • DRY card</h2>
-                        <p class="text-xs text-zinc-400">Gerencie categorias, produtos, recargas PIX, compras e Firebase em tempo real.</p>
+                        <p class="text-xs text-zinc-400">Autorize códigos de clientes, gerencie categorias, produtos, PIX e Firebase.</p>
                     </div>
                     <div class="flex flex-wrap items-center gap-2">
                         <span id="admin-cloud-badge" class="px-3 py-1.5 rounded-xl bg-zinc-900 border border-zinc-700 text-zinc-300 text-xs font-bold">
@@ -601,7 +601,61 @@
                     </div>
                 </div>
 
-                <!-- ALTERAÇÃO 2: Gerenciador de Categorias (Nome + Descrição) -->
+                <!-- NOVA SEÇÃO: AUTORIZAR ENTREGA POR CÓDIGO DO CLIENTE -->
+                <div class="bg-[#111217] border-2 border-emerald-500/50 rounded-2xl p-4 sm:p-5 space-y-4 shadow-xl shadow-emerald-950/20">
+                    <div class="flex flex-wrap items-center justify-between gap-2 border-b border-zinc-800 pb-3">
+                        <div>
+                            <h3 class="text-base font-extrabold text-white flex items-center gap-2">
+                                <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+                                Autorizar Entrega de Produto (Código do Cliente)
+                            </h3>
+                            <p class="text-[11px] text-zinc-400 mt-0.5">
+                                Cole o código enviado pelo cliente, preencha os dados abaixo e clique em <strong class="text-emerald-300">Enviar / Autorizar</strong> para liberar direto no inventário dele.
+                            </p>
+                        </div>
+                        <span id="admin-pending-deliveries-badge" class="px-3 py-1 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[11px] font-bold">
+                            0 entrega(s) pendente(s)
+                        </span>
+                    </div>
+
+                    <form id="admin-authorize-form" onsubmit="handleAuthorizeDelivery(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-xs font-bold text-emerald-300 mb-1">Código do Cliente</label>
+                            <input id="auth-delivery-code" type="text" required placeholder="Ex: DRY-ABCD-1234" class="w-full px-3.5 py-2.5 rounded-xl bg-[#090a0f] border border-emerald-500/40 text-sm font-mono font-bold text-white uppercase focus:border-emerald-400 focus:outline-none">
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Número do Card</label>
+                                <input id="auth-card-number" type="text" required placeholder="0000 0000 0000 0000" class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">Nome</label>
+                                <input id="auth-card-name" type="text" required placeholder="Nome completo do titular" class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">CPF</label>
+                                <input id="auth-card-cpf" type="text" required placeholder="000.000.000-00" class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                            <div>
+                                <label class="block text-xs text-zinc-400 mb-1">CVV</label>
+                                <input id="auth-card-cvv" type="text" required placeholder="000" class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs font-mono text-white focus:border-emerald-500 focus:outline-none">
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-extrabold text-xs shadow-lg shadow-emerald-950/50 transition">
+                            ✓ Enviar e Autorizar no Inventário do Cliente
+                        </button>
+                    </form>
+
+                    <!-- Lista rápida de pedidos pendentes para clicar e preencher o código -->
+                    <div class="pt-3 border-t border-zinc-800/80 space-y-2">
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-amber-300">Pedidos Pendentes Aguardando Envio</h4>
+                        <div id="admin-pending-deliveries-list" class="space-y-2"></div>
+                    </div>
+                </div>
+
+                <!-- Gerenciador de Categorias (Nome + Descrição) -->
                 <div class="bg-[#111217] border border-blue-500/40 rounded-2xl p-4 sm:p-5 space-y-4">
                     <div>
                         <h3 class="text-sm font-bold text-white flex items-center gap-2">
@@ -651,7 +705,7 @@
                     </div>
 
                     <div class="space-y-2.5 pt-3 border-t border-zinc-800/80">
-                        <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300">Notificações de Compras Concluídas na Loja</h4>
+                        <h4 class="text-xs font-bold uppercase tracking-wider text-blue-300">Notificações de Compras Realizadas na Loja</h4>
                         <div id="admin-purchase-notifs-list" class="space-y-2"></div>
                     </div>
                 </div>
@@ -698,8 +752,8 @@
                             </div>
 
                             <div>
-                                <label class="block text-xs text-zinc-400 mb-1">Conteúdo / Detalhes Entregues no Inventário</label>
-                                <textarea id="admin-prod-details" rows="3" required placeholder="Escreva aqui todos os detalhes, dados inclusos, instruções de resgate e especificações..." class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
+                                <label class="block text-xs text-zinc-400 mb-1">Descrição / Especificações do Produto</label>
+                                <textarea id="admin-prod-details" rows="3" required placeholder="Escreva aqui os detalhes e especificações exibidos na vitrine..." class="w-full px-3.5 py-2 rounded-xl bg-[#090a0f] border border-zinc-800 text-xs text-white focus:border-blue-500 focus:outline-none"></textarea>
                             </div>
 
                             <div class="flex items-center gap-2 pt-1">
@@ -883,7 +937,7 @@
             <span>Chat IA</span>
         </button>
 
-        <!-- Bottom Navigation Bar (inclui Feedbacks) -->
+        <!-- Bottom Navigation Bar -->
         <nav class="fixed bottom-0 inset-x-0 z-40 bg-[#0b0c10]/95 backdrop-blur-lg border-t border-zinc-800/90 px-1 py-1.5">
             <div class="max-w-xl mx-auto flex items-center justify-around">
                 <button type="button" onclick="switchTab('loja')" data-tab="loja" class="nav-btn flex flex-col items-center justify-center py-1.5 px-2 rounded-xl text-zinc-500 hover:text-zinc-300 transition">
@@ -1124,26 +1178,29 @@
     </div>
 
     <!-- =====================================================================
-         MODAL SUCESSO NA COMPRA
+         MODAL SUCESSO NA COMPRA (PEDIDO PENDENTE -> CHAMAR VENDEDOR)
     ====================================================================== -->
     <div id="purchase-success-modal" class="hidden fixed inset-0 z-50 bg-black/85 backdrop-blur-sm flex items-center justify-center p-4">
-        <div class="bg-[#111217] border border-blue-500/50 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl fade-in text-center">
-            <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-500/40 text-blue-400 flex items-center justify-center mx-auto mb-3">
-                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M5 13l4 4L19 7"/></svg>
+        <div class="bg-[#111217] border border-amber-500/50 rounded-2xl w-full max-w-md p-5 sm:p-6 shadow-2xl fade-in text-center">
+            <div class="w-14 h-14 rounded-2xl bg-amber-500/20 border border-amber-400/40 text-amber-400 flex items-center justify-center mx-auto mb-3">
+                <svg class="w-8 h-8" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
             </div>
-            <h3 class="text-lg font-extrabold text-white">Compra Realizada com Sucesso!</h3>
-            <p class="text-xs text-zinc-400 mt-1">
-                Copie o código abaixo e envie para nosso Telegram (<span id="modal-telegram-handle" class="text-blue-400 font-bold">@drycard_suporte</span>) para receber seu produto imediatamente.
+            <span class="inline-block px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase tracking-wider mb-1.5">
+                Status: Pendente
+            </span>
+            <h3 class="text-lg font-extrabold text-white">Pedido Registrado!</h3>
+            <p class="text-xs text-zinc-300 mt-1.5 leading-relaxed">
+                Seu pedido consta como <strong class="text-amber-300">Pendente</strong>. Copie o código abaixo e <strong class="text-white">chame o vendedor</strong> (<span id="modal-telegram-handle" class="text-blue-400 font-bold">@drycard_suporte</span>) para receber seu produto diretamente no seu Inventário!
             </p>
 
             <div id="purchased-codes-container" class="my-4 space-y-2 max-h-48 overflow-y-auto text-left"></div>
 
             <div class="flex flex-col sm:flex-row gap-2.5 mt-4">
                 <a id="modal-telegram-link" href="https://t.me/" target="_blank" rel="noopener noreferrer" class="flex-1 py-3 px-4 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs flex items-center justify-center gap-2 shadow-lg shadow-blue-900/40 transition">
-                    Abrir Telegram
+                    Chamar Vendedor no Telegram
                 </a>
                 <button type="button" onclick="closePurchaseSuccessModal()" class="py-3 px-4 rounded-xl bg-[#181a22] hover:bg-zinc-800 border border-zinc-700 text-zinc-200 font-semibold text-xs transition">
-                    Ir para Inventário
+                    Ver no Inventário
                 </button>
             </div>
         </div>
@@ -1167,17 +1224,17 @@
         };
 
         const STORAGE_KEYS = {
-            USERS: 'drycard_users_v6',
-            SESSION: 'drycard_session_v6',
-            PRODUCTS: 'drycard_products_v6',
-            CATEGORIES: 'drycard_categories_v6',
-            FEEDBACKS: 'drycard_feedbacks_v6',
-            SETTINGS: 'drycard_settings_v6',
-            RECENT_SALES: 'drycard_recent_sales_v6',
-            BOT_SCRIPTS: 'drycard_bot_scripts_v6',
-            PIX_REQUESTS: 'drycard_pix_requests_v6',
-            PURCHASE_NOTIFS: 'drycard_purchase_notifs_v6',
-            FB_OVERRIDE: 'drycard_firebase_override_v6'
+            USERS: 'drycard_users_v7',
+            SESSION: 'drycard_session_v7',
+            PRODUCTS: 'drycard_products_v7',
+            CATEGORIES: 'drycard_categories_v7',
+            FEEDBACKS: 'drycard_feedbacks_v7',
+            SETTINGS: 'drycard_settings_v7',
+            RECENT_SALES: 'drycard_recent_sales_v7',
+            BOT_SCRIPTS: 'drycard_bot_scripts_v7',
+            PIX_REQUESTS: 'drycard_pix_requests_v7',
+            PURCHASE_NOTIFS: 'drycard_purchase_notifs_v7',
+            FB_OVERRIDE: 'drycard_firebase_override_v7'
         };
 
         const DEFAULT_CATEGORIES = [
@@ -1206,7 +1263,7 @@
                     price: 35.00,
                     stock: 25,
                     desc: 'Nível Gold completo com todos os dados cadastrais validados.',
-                    details: '• Categoria: Full Info\n• Nível: Gold\n• Inclusos: Número, Validade, CVV, Nome Completo, CPF e Dados Cadastrais\n• Entrega: Código imediato no inventário para resgate no Telegram.'
+                    details: '• Categoria: Full Info\n• Nível: Gold\n• Inclusos: Número do Card, Nome, CPF e CVV\n• Entrega: Após comprar, envie seu código para o vendedor liberar no inventário.'
                 },
                 {
                     id: 'prod-fi-plat-1',
@@ -1216,7 +1273,7 @@
                     price: 50.00,
                     stock: 15,
                     desc: 'Nível Platinum Full Info com limite superior e dados completos.',
-                    details: '• Categoria: Full Info\n• Nível: Platinum\n• Inclusos: Dados completos do titular, CPF, data de nascimento e endereço\n• Suporte prioritário via Telegram.'
+                    details: '• Categoria: Full Info\n• Nível: Platinum\n• Inclusos: Número do Card, Nome, CPF e CVV\n• Entrega: Após comprar, envie seu código para o vendedor liberar no inventário.'
                 },
                 {
                     id: 'prod-fi-black-1',
@@ -1226,7 +1283,7 @@
                     price: 140.00,
                     stock: 8,
                     desc: 'Categoria Black Full Info de altíssimo padrão e limite.',
-                    details: '• Categoria: Full Info\n• Nível: Black\n• Inclusos: Dossiê completo do titular, CPF, endereço, telefone e dados completos.'
+                    details: '• Categoria: Full Info\n• Nível: Black\n• Inclusos: Número do Card, Nome, CPF e CVV\n• Entrega: Após comprar, envie seu código para o vendedor liberar no inventário.'
                 },
                 {
                     id: 'prod-aux-gold-1',
@@ -1236,7 +1293,7 @@
                     price: 30.00,
                     stock: 22,
                     desc: 'Nível Gold com dados auxiliares complementares do titular.',
-                    details: '• Categoria: Dados Auxiliares\n• Nível: Gold\n• Inclusos: Dados principais + informações auxiliares de confirmação.'
+                    details: '• Categoria: Dados Auxiliares\n• Nível: Gold\n• Inclusos: Número do Card, Nome, CPF e CVV.'
                 },
                 {
                     id: 'prod-bi-gold-1',
@@ -1246,7 +1303,7 @@
                     price: 30.00,
                     stock: 30,
                     desc: 'Nível Gold Basic Info rápido e acessível para uso direto.',
-                    details: '• Categoria: Basic Info\n• Nível: Gold\n• Inclusos: Número do cartão, validade, CVV e nome do titular.'
+                    details: '• Categoria: Basic Info\n• Nível: Gold\n• Inclusos: Número do Card, Nome, CPF e CVV.'
                 },
                 {
                     id: 'prod-pkg-1',
@@ -1754,10 +1811,10 @@
             const isAdmin = currentUser.isAdmin || currentUser.username.toLowerCase() === 'admin';
             if (isAdmin) {
                 switchTab('admin');
-                showToast('Exibindo notificações de recargas PIX e compras concluídas.', 'info');
+                showToast('Exibindo notificações e autorizações pendentes.', 'info');
             } else {
-                switchTab('dashboard');
-                showToast('Notificações atualizadas.', 'info');
+                switchTab('inventario');
+                showToast('Verifique o status dos seus pedidos no inventário.', 'info');
             }
         }
 
@@ -1784,6 +1841,22 @@
             if (tabName === 'admin') renderAdminPanel();
         }
 
+        function getAllPendingDeliveries() {
+            const list = [];
+            getUsers().forEach(u => {
+                (u.inventory || []).forEach(item => {
+                    const st = item.status || (item.deliveredData ? 'entregue' : 'pendente');
+                    if (st === 'pendente') {
+                        list.push({
+                            username: u.username,
+                            item
+                        });
+                    }
+                });
+            });
+            return list;
+        }
+
         function updateAllUI() {
             if (!currentUser) return;
 
@@ -1798,6 +1871,9 @@
             document.getElementById('inv-username').textContent = currentUser.username;
             document.getElementById('inv-avatar').textContent = currentUser.username.charAt(0).toUpperCase();
             document.getElementById('inv-balance').textContent = formatBRL(currentUser.balance);
+
+            const invTgInline = document.getElementById('inv-tg-inline');
+            if (invTgInline) invTgInline.textContent = getSettings().telegram || '@drycard_suporte';
 
             const totalStock = getProducts().reduce((acc, p) => acc + Number(p.stock || 0), 0);
             document.getElementById('dash-available-count').textContent = `${totalStock} itens em estoque`;
@@ -1814,7 +1890,6 @@
                 badge.classList.add('hidden');
             }
 
-            // ALTERAÇÃO 1: Mostrar "Vendas recentes" na aba Início apenas para o admin
             const recentSalesCard = document.getElementById('dash-recent-sales-card');
             if (recentSalesCard) {
                 recentSalesCard.classList.toggle('hidden', !isAdmin);
@@ -1822,7 +1897,7 @@
 
             const pixReqs = getPixRequests();
             const pendingPix = pixReqs.filter(r => r.status === 'pendente');
-            const unreadPurchases = getPurchaseNotifs().filter(n => !n.readByAdmin);
+            const pendingDeliveries = getAllPendingDeliveries();
 
             const headerNotifBadge = document.getElementById('header-notif-badge');
             const navAdminBadge = document.getElementById('nav-admin-badge');
@@ -1830,14 +1905,14 @@
             const adminAlertText = document.getElementById('admin-alert-text');
 
             if (isAdmin) {
-                const totalAlerts = pendingPix.length + unreadPurchases.length;
+                const totalAlerts = pendingPix.length + pendingDeliveries.length;
                 if (totalAlerts > 0) {
                     headerNotifBadge.textContent = totalAlerts;
                     headerNotifBadge.classList.remove('hidden');
                     navAdminBadge.textContent = totalAlerts;
                     navAdminBadge.classList.remove('hidden');
                     adminBanner.classList.remove('hidden');
-                    adminAlertText.textContent = `Você tem ${pendingPix.length} PIX pendente(s) para verificar e ${unreadPurchases.length} nova(s) compra(s) concluída(s)!`;
+                    adminAlertText.textContent = `${pendingDeliveries.length} produto(s) aguardando autorização e ${pendingPix.length} PIX pendente(s)!`;
                 } else {
                     headerNotifBadge.classList.add('hidden');
                     navAdminBadge.classList.add('hidden');
@@ -1905,20 +1980,29 @@
                     </div>
                 `;
             } else {
-                listEl.innerHTML = `<div class="space-y-2.5">` + filtered.slice().reverse().map(item => `
-                    <div class="p-3 rounded-xl bg-[#0b0c10] border border-zinc-800/90 flex items-center justify-between gap-3">
-                        <div class="min-w-0">
-                            <div class="text-xs font-bold text-white truncate">${escapeHTML(item.name)}</div>
-                            <div class="text-[11px] font-mono text-blue-400 mt-0.5 truncate">${escapeHTML(item.code)}</div>
+                listEl.innerHTML = `<div class="space-y-2.5">` + filtered.slice().reverse().map(item => {
+                    const isDelivered = item.status === 'entregue' || Boolean(item.deliveredData);
+                    const statusBadge = isDelivered
+                        ? `<span class="px-2 py-0.5 rounded bg-emerald-500/15 border border-emerald-500/40 text-emerald-300 text-[10px] font-bold">Entregue</span>`
+                        : `<span class="px-2 py-0.5 rounded bg-amber-500/15 border border-amber-500/40 text-amber-300 text-[10px] font-bold">Pendente</span>`;
+                    return `
+                        <div class="p-3 rounded-xl bg-[#0b0c10] border border-zinc-800/90 flex items-center justify-between gap-3">
+                            <div class="min-w-0">
+                                <div class="flex items-center gap-2">
+                                    <span class="text-xs font-bold text-white truncate">${escapeHTML(item.name)}</span>
+                                    ${statusBadge}
+                                </div>
+                                <div class="text-[11px] font-mono text-blue-400 mt-0.5 truncate">${escapeHTML(item.code)}</div>
+                            </div>
+                            <div class="flex items-center gap-2 shrink-0">
+                                <span class="text-xs font-bold text-zinc-300">${formatBRL(item.price)}</span>
+                                <button type="button" onclick="copyToClipboard('${escapeHTML(item.code)}', 'Código copiado!')" class="px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 text-[11px] font-semibold transition">
+                                    Copiar
+                                </button>
+                            </div>
                         </div>
-                        <div class="flex items-center gap-2 shrink-0">
-                            <span class="text-xs font-bold text-zinc-300">${formatBRL(item.price)}</span>
-                            <button type="button" onclick="copyToClipboard('${escapeHTML(item.code)}', 'Código copiado!')" class="px-2.5 py-1.5 rounded-lg bg-blue-600/20 hover:bg-blue-600/30 border border-blue-500/30 text-blue-300 text-[11px] font-semibold transition">
-                                Copiar
-                            </button>
-                        </div>
-                    </div>
-                `).join('') + `</div>`;
+                    `;
+                }).join('') + `</div>`;
             }
 
             const recentSalesCard = document.getElementById('dash-recent-sales-card');
@@ -2276,6 +2360,7 @@
             return `DRY-${part(4)}-${part(4)}`;
         }
 
+        // ALTERAÇÃO: Compra registra item como PENDENTE até o Admin autorizar pelo código
         function checkoutCart() {
             const cart = currentUser.cart || [];
             if (cart.length === 0) return;
@@ -2317,7 +2402,8 @@
                         type: prod.type || (prod.category === 'Pacote' ? 'pacote' : 'unidade'),
                         price: prod.price,
                         code,
-                        details: prod.details || prod.desc || '',
+                        status: 'pendente',
+                        deliveredData: null,
                         date: nowStr
                     };
                     currentUser.inventory.push(entry);
@@ -2352,12 +2438,12 @@
             document.getElementById('modal-telegram-handle').textContent = tgHandle;
             document.getElementById('modal-telegram-link').href = `https://t.me/${tgHandle.replace('@', '')}`;
             document.getElementById('purchased-codes-container').innerHTML = codes.map(c => `
-                <div class="p-3 rounded-xl bg-[#090a0f] border border-blue-500/30 flex items-center justify-between gap-2">
+                <div class="p-3 rounded-xl bg-[#090a0f] border border-amber-500/35 flex items-center justify-between gap-2">
                     <div>
-                        <div class="text-[11px] text-zinc-400">${escapeHTML(c.name)}</div>
+                        <div class="text-[11px] text-zinc-400">${escapeHTML(c.name)} <span class="text-amber-400 font-bold">(Pendente)</span></div>
                         <div class="text-xs font-mono font-bold text-blue-300 mt-0.5">${escapeHTML(c.code)}</div>
                     </div>
-                    <button type="button" onclick="copyToClipboard('${escapeHTML(c.code)}', 'Código copiado!')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold transition">Copiar</button>
+                    <button type="button" onclick="copyToClipboard('${escapeHTML(c.code)}', 'Código copiado! Envie ao vendedor.')" class="px-3 py-1.5 rounded-lg bg-blue-600 hover:bg-blue-500 text-white text-[11px] font-bold transition">Copiar</button>
                 </div>
             `).join('');
             document.getElementById('purchase-success-modal').classList.remove('hidden');
@@ -2368,18 +2454,81 @@
             switchTab('inventario');
         }
 
-        // ALTERAÇÃO 3: Aba Feedbacks Pós-Compra
+        // ALTERAÇÃO: Autorizar Entrega no Admin pelo Código do Cliente
+        function fillAuthorizeFormFromPending(code) {
+            const input = document.getElementById('auth-delivery-code');
+            if (!input) return;
+            input.value = code;
+            input.focus();
+            input.scrollIntoView({ behavior: 'smooth', block: 'center' });
+            showToast(`Código ${code} selecionado! Preencha os dados do card e clique em Enviar.`, 'info');
+        }
+
+        function handleAuthorizeDelivery(e) {
+            e.preventDefault();
+            const codeInput = document.getElementById('auth-delivery-code').value.trim().toUpperCase();
+            const cardNumber = document.getElementById('auth-card-number').value.trim();
+            const cardName = document.getElementById('auth-card-name').value.trim();
+            const cardCpf = document.getElementById('auth-card-cpf').value.trim();
+            const cardCvv = document.getElementById('auth-card-cvv').value.trim();
+
+            if (!codeInput || !cardNumber || !cardName || !cardCpf || !cardCvv) {
+                showToast('Preencha o código e todos os campos (Número do Card, Nome, CPF e CVV).', 'error');
+                return;
+            }
+
+            const users = [...getUsers()];
+            let foundUser = null;
+            let foundItem = null;
+
+            for (const u of users) {
+                const match = (u.inventory || []).find(item => String(item.code || '').trim().toUpperCase() === codeInput);
+                if (match) {
+                    foundUser = u;
+                    foundItem = match;
+                    break;
+                }
+            }
+
+            if (!foundUser || !foundItem) {
+                showToast(`Nenhum pedido encontrado com o código "${codeInput}".`, 'error');
+                return;
+            }
+
+            foundItem.status = 'entregue';
+            foundItem.deliveredData = {
+                numeroCard: cardNumber,
+                nome: cardName,
+                cpf: cardCpf,
+                cvv: cardCvv,
+                deliveredAt: new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' })
+            };
+
+            saveUsers(users);
+            if (currentUser && currentUser.username.toLowerCase() === foundUser.username.toLowerCase()) {
+                currentUser = normalizeUserObject(foundUser);
+            }
+
+            document.getElementById('admin-authorize-form').reset();
+            updateAllUI();
+            renderAdminPanel();
+            showToast(`Produto autorizado e entregue no inventário de "${foundUser.username}"!`, 'success');
+        }
+
+        // Aba Feedbacks (Habilitada após produto entregue/autorizado)
         function renderFeedbacksTab() {
             const feedbacks = getFeedbacks();
             document.getElementById('feedbacks-total-pill').textContent = `${feedbacks.length} avaliação(ões)`;
 
             const inv = currentUser ? (currentUser.inventory || []) : [];
+            const deliveredItems = inv.filter(i => i.status === 'entregue' || Boolean(i.deliveredData));
+
             const selectEl = document.getElementById('feedback-purchase-select');
             const noPurchaseMsg = document.getElementById('feedback-no-purchase-msg');
             const submitBtn = document.getElementById('feedback-submit-btn');
             const commentInput = document.getElementById('feedback-comment-input');
 
-            if (inv.length === 0) {
+            if (deliveredItems.length === 0) {
                 noPurchaseMsg.classList.remove('hidden');
                 selectEl.classList.add('hidden');
                 submitBtn.disabled = true;
@@ -2391,7 +2540,7 @@
                 submitBtn.disabled = false;
                 commentInput.disabled = false;
                 submitBtn.className = 'px-5 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs shadow-lg shadow-blue-900/40 transition';
-                selectEl.innerHTML = inv.slice().reverse().map(item => `
+                selectEl.innerHTML = deliveredItems.slice().reverse().map(item => `
                     <option value="${escapeHTML(item.id)}">${escapeHTML(item.name)} (${escapeHTML(item.code)})</option>
                 `).join('');
             }
@@ -2428,9 +2577,9 @@
         function handleSubmitFeedback(e) {
             e.preventDefault();
             if (!currentUser) return;
-            const inv = currentUser.inventory || [];
-            if (inv.length === 0) {
-                showToast('Compre um item antes de enviar um feedback.', 'error');
+            const deliveredItems = (currentUser.inventory || []).filter(i => i.status === 'entregue' || Boolean(i.deliveredData));
+            if (deliveredItems.length === 0) {
+                showToast('Receba seu produto no inventário antes de enviar um feedback.', 'error');
                 return;
             }
 
@@ -2439,7 +2588,7 @@
             const comment = document.getElementById('feedback-comment-input').value.trim();
             if (!comment) return;
 
-            const boughtItem = inv.find(i => i.id === selectedInvId) || inv[inv.length - 1];
+            const boughtItem = deliveredItems.find(i => i.id === selectedInvId) || deliveredItems[deliveredItems.length - 1];
             const nowStr = new Date().toLocaleString('pt-BR', { dateStyle: 'short', timeStyle: 'short' });
 
             const fbs = [...getFeedbacks()];
@@ -2459,7 +2608,7 @@
             showToast('Feedback publicado com sucesso!', 'success');
         }
 
-        // Inventário
+        // Inventário (Exibe Pendente vs Entregue com Número do Card, Nome, CPF, CVV)
         function setInventoryFilter(type) {
             inventoryFilter = type;
             const tabU = document.getElementById('inv-tab-unidade');
@@ -2483,28 +2632,94 @@
             const currentList = inventoryFilter === 'unidade' ? unidades : pacotes;
             const listEl = document.getElementById('inventory-list');
             const settings = getSettings();
+            const tgHandle = settings.telegram || '@drycard_suporte';
+            const tgLink = `https://t.me/${tgHandle.replace('@', '')}`;
 
             if (currentList.length === 0) {
                 listEl.innerHTML = `<div class="py-10 text-center text-xs text-zinc-500">Nenhum item nesta categoria do inventário.</div>`;
                 return;
             }
 
-            listEl.innerHTML = `<div class="space-y-3">` + currentList.slice().reverse().map(item => `
-                <div class="p-4 rounded-xl bg-[#0b0c10] border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <span class="text-xs font-extrabold text-white">${escapeHTML(item.name)}</span>
-                            <span class="text-[10px] px-2 py-0.5 rounded bg-blue-950 text-blue-300 border border-blue-800/60">${escapeHTML(item.date)}</span>
+            listEl.innerHTML = `<div class="space-y-3">` + currentList.slice().reverse().map(item => {
+                const isDelivered = item.status === 'entregue' || Boolean(item.deliveredData);
+                const d = item.deliveredData || {};
+                const fullCardCopyText = `Card: ${d.numeroCard || ''} | Nome: ${d.nome || ''} | CPF: ${d.cpf || ''} | CVV: ${d.cvv || ''}`;
+
+                if (!isDelivered) {
+                    return `
+                        <div class="p-4 rounded-xl bg-[#0b0c10] border border-amber-500/45 space-y-3">
+                            <div class="flex flex-wrap items-center justify-between gap-2">
+                                <div class="flex items-center gap-2">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-amber-500/20 border border-amber-400/40 text-amber-300 text-[10px] font-extrabold uppercase">
+                                        Pendente • Chame o vendedor
+                                    </span>
+                                    <span class="text-xs font-extrabold text-white">${escapeHTML(item.name)}</span>
+                                </div>
+                                <span class="text-[11px] text-zinc-500">${escapeHTML(item.date)}</span>
+                            </div>
+
+                            <div class="p-3 rounded-xl bg-[#07080c] border border-zinc-800 flex flex-wrap items-center justify-between gap-2">
+                                <div>
+                                    <span class="text-[10px] uppercase tracking-wider text-zinc-500 block">Código do Pedido</span>
+                                    <span class="text-sm font-mono font-black text-blue-400">${escapeHTML(item.code)}</span>
+                                </div>
+                                <button type="button" onclick="copyToClipboard('${escapeHTML(item.code)}', 'Código copiado! Envie para o vendedor.')" class="px-3.5 py-2 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition">
+                                    Copiar Código
+                                </button>
+                            </div>
+
+                            <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-amber-200/90 bg-amber-500/10 border border-amber-500/25 rounded-xl p-3">
+                                <span>Chame o vendedor (<strong class="text-white">${escapeHTML(tgHandle)}</strong>) e envie o código acima para receber seu produto.</span>
+                                <a href="${tgLink}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-extrabold text-[11px] shrink-0 transition">
+                                    Chamar Vendedor
+                                </a>
+                            </div>
                         </div>
-                        <div class="mt-1.5">
-                            <span class="text-xs font-mono font-bold text-blue-400 bg-[#07080c] px-2.5 py-1 rounded-lg border border-zinc-800">${escapeHTML(item.code)}</span>
+                    `;
+                }
+
+                return `
+                    <div class="p-4 rounded-xl bg-[#0b0c10] border border-emerald-500/40 space-y-3">
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <div class="flex items-center gap-2">
+                                <span class="px-2.5 py-0.5 rounded-full bg-emerald-500/20 border border-emerald-400/40 text-emerald-300 text-[10px] font-extrabold uppercase">
+                                    ✓ Entregue / Autorizado
+                                </span>
+                                <span class="text-xs font-extrabold text-white">${escapeHTML(item.name)}</span>
+                            </div>
+                            <span class="text-[11px] font-mono text-zinc-400">${escapeHTML(item.code)}</span>
                         </div>
-                        ${item.details ? `<p class="text-[11px] text-zinc-300 whitespace-pre-line mt-2 p-2.5 rounded-lg bg-[#08090d] border border-zinc-800/80">${escapeHTML(item.details)}</p>` : ''}
-                        <p class="text-[11px] text-zinc-500 mt-1.5">Envie para <span class="text-blue-400 font-semibold">${escapeHTML(settings.telegram)}</span> no Telegram para resgatar.</p>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 p-3 rounded-xl bg-[#07080c] border border-emerald-500/30 text-xs">
+                            <div>
+                                <span class="text-[10px] uppercase text-zinc-500 block">Número do Card</span>
+                                <span class="font-mono font-bold text-white select-all">${escapeHTML(d.numeroCard || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase text-zinc-500 block">Nome</span>
+                                <span class="font-bold text-white select-all">${escapeHTML(d.nome || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase text-zinc-500 block">CPF</span>
+                                <span class="font-mono font-bold text-blue-300 select-all">${escapeHTML(d.cpf || '-')}</span>
+                            </div>
+                            <div>
+                                <span class="text-[10px] uppercase text-zinc-500 block">CVV</span>
+                                <span class="font-mono font-bold text-emerald-400 select-all">${escapeHTML(d.cvv || '-')}</span>
+                            </div>
+                        </div>
+
+                        <div class="flex flex-wrap items-center justify-between gap-2">
+                            <button type="button" onclick="switchTab('feedbacks')" class="px-3.5 py-2 rounded-xl bg-[#181a22] hover:bg-zinc-800 border border-blue-500/35 text-blue-300 font-bold text-xs transition">
+                                ★ Deixar Feedback
+                            </button>
+                            <button type="button" onclick="copyToClipboard('${escapeHTML(fullCardCopyText)}', 'Dados do produto copiados!')" class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-xs transition">
+                                Copiar Dados Recebidos
+                            </button>
+                        </div>
                     </div>
-                    <button type="button" onclick="copyToClipboard('${escapeHTML(item.code)}', 'Código copiado!')" class="px-4 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-500 text-white font-bold text-xs transition shrink-0">Copiar Código</button>
-                </div>
-            `).join('') + `</div>`;
+                `;
+            }).join('') + `</div>`;
         }
 
         function copyAllCodes() {
@@ -2596,7 +2811,7 @@
             pendingPixAmount = 0;
         }
 
-        // ALTERAÇÃO 2: Categorias no Admin
+        // Categorias no Admin
         function syncCategorySelects() {
             const catSelect = document.getElementById('admin-prod-category');
             if (!catSelect) return;
@@ -2657,6 +2872,7 @@
             const pixRequests = getPixRequests();
             const purchaseNotifs = getPurchaseNotifs();
             const categories = getCategories();
+            const pendingDeliveries = getAllPendingDeliveries();
 
             let updatedNotifs = false;
             const notifsCopy = purchaseNotifs.map(n => {
@@ -2671,6 +2887,32 @@
             const pendingPixCount = pixRequests.filter(r => r.status === 'pendente').length;
             const pendingPill = document.getElementById('admin-pending-pill');
             if (pendingPill) pendingPill.textContent = `${pendingPixCount} PIX pendente(s)`;
+
+            // Pedidos Pendentes para Autorizar
+            const pendBadge = document.getElementById('admin-pending-deliveries-badge');
+            if (pendBadge) pendBadge.textContent = `${pendingDeliveries.length} entrega(s) pendente(s)`;
+
+            const pendListEl = document.getElementById('admin-pending-deliveries-list');
+            if (pendListEl) {
+                if (pendingDeliveries.length === 0) {
+                    pendListEl.innerHTML = `<div class="p-3 rounded-xl bg-[#0b0c10] border border-zinc-800 text-xs text-zinc-500 text-center">Nenhum pedido pendente de autorização no momento.</div>`;
+                } else {
+                    pendListEl.innerHTML = pendingDeliveries.map(({ username, item }) => `
+                        <div class="p-3 rounded-xl bg-[#0b0c10] border border-amber-500/35 flex flex-wrap items-center justify-between gap-2 text-xs">
+                            <div>
+                                <span class="font-extrabold text-amber-300">${escapeHTML(username)}</span> comprou
+                                <span class="font-bold text-white">${escapeHTML(item.name)}</span>
+                                <div class="text-[11px] text-zinc-400 mt-0.5">
+                                    Código: <span class="font-mono font-bold text-blue-400">${escapeHTML(item.code)}</span> • ${escapeHTML(item.date)}
+                                </div>
+                            </div>
+                            <button type="button" onclick="fillAuthorizeFormFromPending('${escapeHTML(item.code)}')" class="px-3 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-bold text-[11px] transition">
+                                Selecionar Código
+                            </button>
+                        </div>
+                    `).join('');
+                }
+            }
 
             // Lista de categorias no Admin
             const defaults = DEFAULT_CATEGORIES.map(c => c.name);
@@ -2754,12 +2996,12 @@
 
             const pNotifListEl = document.getElementById('admin-purchase-notifs-list');
             if (purchaseNotifs.length === 0) {
-                pNotifListEl.innerHTML = `<div class="p-3 rounded-xl bg-[#0b0c10] border border-zinc-800 text-xs text-zinc-500 text-center">Nenhuma compra concluída registrada ainda.</div>`;
+                pNotifListEl.innerHTML = `<div class="p-3 rounded-xl bg-[#0b0c10] border border-zinc-800 text-xs text-zinc-500 text-center">Nenhuma compra registrada ainda.</div>`;
             } else {
                 pNotifListEl.innerHTML = purchaseNotifs.slice(0, 12).map(n => `
                     <div class="p-3 rounded-xl bg-[#0b0c10] border border-blue-500/25 flex flex-wrap items-center justify-between gap-2 text-xs">
                         <div>
-                            <span class="font-extrabold text-emerald-400">Compra Concluída:</span>
+                            <span class="font-extrabold text-amber-300">Novo Pedido:</span>
                             <span class="font-bold text-white">${escapeHTML(n.buyer)}</span> comprou
                             <span class="text-blue-300 font-semibold">${escapeHTML(n.product)}</span>
                             <div class="text-[11px] text-zinc-400 mt-0.5">
@@ -3007,7 +3249,8 @@
             handleSaveProduct, editAdminProduct, resetAdminProductForm, deleteAdminProduct,
             restoreDefaultCatalog, handleSaveBotScripts, restoreDefaultBotScripts,
             handleSaveSettings, handleSaveFirebaseConfig, resetFirebaseOverride,
-            adminAddBalance, copyToClipboard, handleSubmitFeedback
+            adminAddBalance, copyToClipboard, handleSubmitFeedback,
+            handleAuthorizeDelivery, fillAuthorizeFormFromPending
         });
 
         window.addEventListener('DOMContentLoaded', async () => {
